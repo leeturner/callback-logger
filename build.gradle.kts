@@ -1,5 +1,5 @@
 plugins {
-  id("org.jetbrains.kotlin.jvm") version "2.4.21"
+  id("org.jetbrains.kotlin.jvm") version "2.5.0"
   id("org.jetbrains.kotlin.plugin.allopen") version "2.5.0"
   id("com.google.devtools.ksp") version "2.3.14"
   id("com.gradleup.shadow") version "9.6.1"
