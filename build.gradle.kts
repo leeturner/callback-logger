@@ -4,7 +4,7 @@ plugins {
   id("com.google.devtools.ksp") version "2.3.14"
   id("com.gradleup.shadow") version "9.6.1"
   id("io.micronaut.application") version "5.0.2"
-  id("io.micronaut.aot") version "5.0.2"
+  id("io.micronaut.aot") version "5.1.0"
   id("dev.detekt") version "2.0.0-alpha.6"
 }
 
