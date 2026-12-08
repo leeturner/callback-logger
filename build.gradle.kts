@@ -5,7 +5,7 @@ plugins {
   id("com.gradleup.shadow") version "9.6.1"
   id("io.micronaut.application") version "5.0.2"
   id("io.micronaut.aot") version "5.1.0"
-  id("dev.detekt") version "2.0.0-alpha.6"
+  id("dev.detekt") version "2.0.0-alpha.7"
 }
 
 version = "0.1"
