@@ -75,6 +75,7 @@ class InboxStreamTest(
   }
 
   @Test
+  @Suppress("StringShouldBeRawString") // a raw string can't hold the \r
   internal fun `every line of a multi-line payload is sent as an elements line`() {
     val events = openStream()
     nextEvent(events)

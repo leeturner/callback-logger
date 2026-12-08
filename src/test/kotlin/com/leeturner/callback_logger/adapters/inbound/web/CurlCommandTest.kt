@@ -22,10 +22,13 @@ class CurlCommandTest {
             .toCurl(BASE_URL)
 
     expectThat(curl) isEqualTo
-        "curl -g -X 'POST' 'http://localhost:7071/hook?a=1' \\\n" +
-            "  -H 'Content-Type: application/json' \\\n" +
-            "  -H 'X-Signature: sha256=abc' \\\n" +
-            "  --data-raw '{\"hello\": \"world\"}'"
+        """
+        curl -g -X 'POST' 'http://localhost:7071/hook?a=1' \
+          -H 'Content-Type: application/json' \
+          -H 'X-Signature: sha256=abc' \
+          --data-raw '{"hello": "world"}'
+        """
+            .trimIndent()
   }
 
   @Test
@@ -86,7 +89,15 @@ class CurlCommandTest {
 
   @Test
   internal fun `a multi-line body stays in one argument`() {
-    expectThat(callback(payload = "{\n  \"a\": 1\n}").toCurl(BASE_URL)).endsWith("--data-raw '{\n  \"a\": 1\n}'")
+    val payload =
+        """
+        {
+          "a": 1
+        }
+        """
+            .trimIndent()
+
+    expectThat(callback(payload = payload).toCurl(BASE_URL)).endsWith("--data-raw '$payload'")
   }
 
   private fun callback(

@@ -13,3 +13,8 @@ naming:
 performance:
   SpreadOperator:
     excludes: ['**/**Application**']
+
+style:
+  ExplicitCollectionElementAccessMethod:
+    # Mistakes REST Assured's get(url) for collection access
+    excludes: ['**/test/**']
