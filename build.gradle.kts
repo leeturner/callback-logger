@@ -48,7 +48,7 @@ dependencies {
   testImplementation("io.micronaut.test:micronaut-test-rest-assured")
 
   // Each release is built for one detekt version: bump it with detekt
-  detektPlugins("io.github.leeturner:arrow-detekt-rules:0.3.0")
+  detektPlugins("io.github.leeturner:arrow-detekt-rules:0.4.0")
 }
 
 application { mainClass.set("com.leeturner.callback_logger.ApplicationKt") }
