@@ -5,7 +5,7 @@ plugins {
   id("com.gradleup.shadow") version "9.6.1"
   id("io.micronaut.application") version "5.1.0"
   id("io.micronaut.aot") version "5.1.0"
-  id("dev.detekt") version "2.0.0-alpha.7"
+  id("dev.detekt") version "2.0.0-alpha.8"
 }
 
 version = "0.1"
@@ -48,7 +48,7 @@ dependencies {
   testImplementation("io.micronaut.test:micronaut-test-rest-assured")
 
   // Each release is built for one detekt version: bump it with detekt
-  detektPlugins("io.github.leeturner:arrow-detekt-rules:0.3.0")
+  detektPlugins("io.github.leeturner:arrow-detekt-rules:0.4.0")
 }
 
 application { mainClass.set("com.leeturner.callback_logger.ApplicationKt") }
