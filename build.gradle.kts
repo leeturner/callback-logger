@@ -49,6 +49,20 @@ dependencies {
 
   // Each release is built for one detekt version: bump it with detekt
   detektPlugins("io.github.leeturner:arrow-detekt-rules:0.4.0")
+
+  // detekt bundles the Kotlin analysis API, which pulls in old Guava and OpenTelemetry; keep them past the open advisories.
+  // Constraints, not platforms: any dependency on "detekt" replaces the detekt-cli it adds by default
+  constraints {
+    add("detekt", "com.google.guava:guava:33.8.0-jre")
+    add("detekt", "io.opentelemetry:opentelemetry-api:1.69.1")
+  }
+}
+
+// The analysis API also pulls in org.lz4:lz4-java, which is abandoned with open advisories; its fixes ship in the at.yawk.lz4 fork
+configurations.configureEach {
+  resolutionStrategy.dependencySubstitution {
+    substitute(module("org.lz4:lz4-java")).using(module("at.yawk.lz4:lz4-java:1.16.0"))
+  }
 }
 
 application { mainClass.set("com.leeturner.callback_logger.ApplicationKt") }
