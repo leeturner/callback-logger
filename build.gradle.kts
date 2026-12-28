@@ -22,7 +22,7 @@ repositories {
 
 dependencies {
   // Pulled in transitively by micronaut-views-thymeleaf at 3.1.5, which is vulnerable
-  constraints { implementation("org.thymeleaf:thymeleaf:3.1.7.RELEASE") }
+  constraints { implementation("org.thymeleaf:thymeleaf:3.1.8.RELEASE") }
 
   ksp("io.micronaut.serde:micronaut-serde-processor")
   implementation("io.micronaut.serde:micronaut-serde-jackson")
